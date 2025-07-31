@@ -1,0 +1,50 @@
+{
+  "database": {
+    "schema": {
+      "hidden_gems": {
+        "id": {
+          "type": "uuid",
+          "description": "Unique identifier for the discovered gem"
+        },
+        "project_id": {
+          "type": "text",
+          "description": "The Websim project ID"
+        },
+        "title": {
+          "type": "text",
+          "description": "Project title"
+        },
+        "description": {
+          "type": "text",
+          "description": "Project description"
+        },
+        "creator_username": {
+          "type": "text",
+          "description": "Username of the project creator"
+        },
+        "creator_avatar": {
+          "type": "text",
+          "description": "Avatar URL of the project creator"
+        },
+        "stats": {
+          "type": "jsonb",
+          "description": "Project statistics (views, likes, comments)"
+        },
+        "analysis": {
+          "type": "jsonb",
+          "description": "AI analysis results including score and reasons"
+        },
+        "discovered_at": {
+          "type": "timestamptz",
+          "description": "When this gem was discovered"
+        },
+        "version": {
+          "type": "integer",
+          "description": "Project version when discovered"
+        }
+      }
+    },
+    "instructions": "This database stores AI-discovered 'hidden gem' projects that deserve funding support. The AI analyzes projects based on innovation, technical complexity, user value potential, development effort, and uniqueness. Projects with scores >= 70 are considered worthy of support and added to the database."
+  }
+}
+
