@@ -11,11 +11,15 @@ function HiddenGemsDiscovery() {
   const [discoveredCount, setDiscoveredCount] = useState(0);
   const [totalScanned, setTotalScanned] = useState(0);
   const isDiscoveringRef = useRef(isDiscovering);
+  const hiddenGemsRef = useRef();
   useEffect(() => {
     isDiscoveringRef.current = isDiscovering;
   }, [isDiscovering]);
   const { data: hiddenGems, loading } = useQuery(room.query("SELECT id, project_id FROM public.hidden_gems"));
   const { data: fullHiddenGems, loading: fullGemsLoading } = useQuery(room.query("SELECT * FROM public.hidden_gems ORDER BY discovered_at DESC"));
+  useEffect(() => {
+    hiddenGemsRef.current = hiddenGems;
+  }, [hiddenGems]);
   const analyzeProject = async (project, revision) => {
     try {
       const completion = await websim.chat.completions.create({
@@ -79,7 +83,7 @@ function HiddenGemsDiscovery() {
             if (isCancelled || !isDiscoveringRef.current) break;
             setCurrentProject(project);
             setTotalScanned((prev) => prev + 1);
-            const isAlreadyDiscovered = hiddenGems?.some((gem) => gem.project_id === project.id);
+            const isAlreadyDiscovered = hiddenGemsRef.current?.some((gem) => gem.project_id === project.id);
             if (isAlreadyDiscovered) {
               continue;
             }
@@ -128,7 +132,9 @@ function HiddenGemsDiscovery() {
   useEffect(() => {
     if (!loading && !isDiscovering && (!hiddenGems || hiddenGems.length === 0)) {
       setTimeout(() => {
-        setIsDiscovering(true);
+        if (!hiddenGemsRef.current || hiddenGemsRef.current.length === 0) {
+          setIsDiscovering(true);
+        }
       }, 2e3);
     }
   }, [loading, hiddenGems, isDiscovering]);
@@ -166,33 +172,33 @@ function HiddenGemsDiscovery() {
       /* @__PURE__ */ jsxDEV("div", { className: "inline-flex items-center gap-3 mb-6", children: [
         /* @__PURE__ */ jsxDEV("div", { className: "w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center animate-float", children: /* @__PURE__ */ jsxDEV("span", { className: "text-2xl", children: "\u{1F48E}" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 209,
+          lineNumber: 217,
           columnNumber: 25
         }, this) }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 208,
+          lineNumber: 216,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("h1", { className: "text-5xl font-bold hero-text", children: "Hidden Gems" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 211,
+          lineNumber: 219,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 207,
+        lineNumber: 215,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "text-xl text-gray-300 max-w-2xl mx-auto", children: "AI-powered discovery of exceptional projects that deserve your support. Every tip helps creators continue building amazing experiences." }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 213,
+        lineNumber: 221,
         columnNumber: 17
       }, this),
       isDiscovering && /* @__PURE__ */ jsxDEV("div", { className: "mt-8 max-w-md mx-auto glass-effect rounded-2xl p-6", children: [
         /* @__PURE__ */ jsxDEV("div", { className: `inline-flex items-center gap-3 px-4 py-2 rounded-full text-white font-medium mb-4 ${discoveryStatus === "scanning" ? "status-scanning" : discoveryStatus === "analyzing" ? "status-analyzing" : "status-found"}`, children: [
           /* @__PURE__ */ jsxDEV("div", { className: "w-3 h-3 rounded-full bg-white animate-pulse" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 225,
+            lineNumber: 233,
             columnNumber: 29
           }, this),
           discoveryStatus === "scanning" && "Scanning Projects...",
@@ -200,7 +206,7 @@ function HiddenGemsDiscovery() {
           discoveryStatus === "found" && "Hidden Gem Found!"
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 221,
+          lineNumber: 229,
           columnNumber: 25
         }, this),
         currentProject && /* @__PURE__ */ jsxDEV("div", { className: "text-sm text-gray-300", children: [
@@ -208,12 +214,12 @@ function HiddenGemsDiscovery() {
             "Currently scanning: ",
             /* @__PURE__ */ jsxDEV("span", { className: "text-white font-medium", children: currentProject.title }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 233,
+              lineNumber: 241,
               columnNumber: 58
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 233,
+            lineNumber: 241,
             columnNumber: 33
           }, this),
           /* @__PURE__ */ jsxDEV("div", { children: [
@@ -221,7 +227,7 @@ function HiddenGemsDiscovery() {
             totalScanned
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 234,
+            lineNumber: 242,
             columnNumber: 33
           }, this),
           /* @__PURE__ */ jsxDEV("div", { children: [
@@ -229,22 +235,22 @@ function HiddenGemsDiscovery() {
             discoveredCount
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 235,
+            lineNumber: 243,
             columnNumber: 33
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 232,
+          lineNumber: 240,
           columnNumber: 29
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 220,
+        lineNumber: 228,
         columnNumber: 21
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 206,
+      lineNumber: 214,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "text-center mb-12", children: /* @__PURE__ */ jsxDEV(
@@ -255,7 +261,7 @@ function HiddenGemsDiscovery() {
         children: [
           /* @__PURE__ */ jsxDEV("span", { className: "text-xl", children: isDiscovering ? "\u{1F6D1}" : "\u{1F50D}" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 250,
+            lineNumber: 258,
             columnNumber: 21
           }, this),
           isDiscovering ? "Stop Discovery" : "Start Discovering Gems"
@@ -265,55 +271,23 @@ function HiddenGemsDiscovery() {
       true,
       {
         fileName: "<stdin>",
-        lineNumber: 244,
+        lineNumber: 252,
         columnNumber: 17
       },
       this
     ) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 243,
+      lineNumber: 251,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12", children: [
       /* @__PURE__ */ jsxDEV("div", { className: "glass-effect rounded-2xl p-6 text-center", children: [
         /* @__PURE__ */ jsxDEV("div", { className: "text-3xl font-bold text-blue-400", children: fullHiddenGems?.length || 0 }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 258,
-          columnNumber: 21
-        }, this),
-        /* @__PURE__ */ jsxDEV("div", { className: "text-gray-300", children: "Total Gems Found" }, void 0, false, {
-          fileName: "<stdin>",
-          lineNumber: 259,
-          columnNumber: 21
-        }, this)
-      ] }, void 0, true, {
-        fileName: "<stdin>",
-        lineNumber: 257,
-        columnNumber: 17
-      }, this),
-      /* @__PURE__ */ jsxDEV("div", { className: "glass-effect rounded-2xl p-6 text-center", children: [
-        /* @__PURE__ */ jsxDEV("div", { className: "text-3xl font-bold text-purple-400", children: totalScanned }, void 0, false, {
-          fileName: "<stdin>",
-          lineNumber: 262,
-          columnNumber: 21
-        }, this),
-        /* @__PURE__ */ jsxDEV("div", { className: "text-gray-300", children: "Scanned This Session" }, void 0, false, {
-          fileName: "<stdin>",
-          lineNumber: 263,
-          columnNumber: 21
-        }, this)
-      ] }, void 0, true, {
-        fileName: "<stdin>",
-        lineNumber: 261,
-        columnNumber: 17
-      }, this),
-      /* @__PURE__ */ jsxDEV("div", { className: "glass-effect rounded-2xl p-6 text-center", children: [
-        /* @__PURE__ */ jsxDEV("div", { className: "text-3xl font-bold text-green-400", children: discoveredCount }, void 0, false, {
-          fileName: "<stdin>",
           lineNumber: 266,
           columnNumber: 21
         }, this),
-        /* @__PURE__ */ jsxDEV("div", { className: "text-gray-300", children: "Found This Session" }, void 0, false, {
+        /* @__PURE__ */ jsxDEV("div", { className: "text-gray-300", children: "Total Gems Found" }, void 0, false, {
           fileName: "<stdin>",
           lineNumber: 267,
           columnNumber: 21
@@ -322,41 +296,73 @@ function HiddenGemsDiscovery() {
         fileName: "<stdin>",
         lineNumber: 265,
         columnNumber: 17
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { className: "glass-effect rounded-2xl p-6 text-center", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "text-3xl font-bold text-purple-400", children: totalScanned }, void 0, false, {
+          fileName: "<stdin>",
+          lineNumber: 270,
+          columnNumber: 21
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "text-gray-300", children: "Scanned This Session" }, void 0, false, {
+          fileName: "<stdin>",
+          lineNumber: 271,
+          columnNumber: 21
+        }, this)
+      ] }, void 0, true, {
+        fileName: "<stdin>",
+        lineNumber: 269,
+        columnNumber: 17
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { className: "glass-effect rounded-2xl p-6 text-center", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "text-3xl font-bold text-green-400", children: discoveredCount }, void 0, false, {
+          fileName: "<stdin>",
+          lineNumber: 274,
+          columnNumber: 21
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "text-gray-300", children: "Found This Session" }, void 0, false, {
+          fileName: "<stdin>",
+          lineNumber: 275,
+          columnNumber: 21
+        }, this)
+      ] }, void 0, true, {
+        fileName: "<stdin>",
+        lineNumber: 273,
+        columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 256,
+      lineNumber: 264,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "max-w-7xl mx-auto", children: [
       /* @__PURE__ */ jsxDEV("h2", { className: "text-3xl font-bold mb-8 text-center", children: "\u{1F48E} Discovered Gems" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 273,
+        lineNumber: 281,
         columnNumber: 17
       }, this),
       fullGemsLoading ? /* @__PURE__ */ jsxDEV("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8", children: [...Array(6)].map((_, i) => /* @__PURE__ */ jsxDEV("div", { className: "glass-effect rounded-2xl p-6 animate-pulse", children: [
         /* @__PURE__ */ jsxDEV("div", { className: "h-48 bg-gray-700 rounded-xl mb-4" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 279,
+          lineNumber: 287,
           columnNumber: 33
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "h-4 bg-gray-700 rounded mb-2" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 280,
+          lineNumber: 288,
           columnNumber: 33
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "h-3 bg-gray-700 rounded w-2/3" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 281,
+          lineNumber: 289,
           columnNumber: 33
         }, this)
       ] }, i, true, {
         fileName: "<stdin>",
-        lineNumber: 278,
+        lineNumber: 286,
         columnNumber: 29
       }, this)) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 276,
+        lineNumber: 284,
         columnNumber: 21
       }, this) : fullHiddenGems?.length > 0 ? /* @__PURE__ */ jsxDEV("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8", children: fullHiddenGems.map((gem) => /* @__PURE__ */ jsxDEV(
         "div",
@@ -367,14 +373,14 @@ function HiddenGemsDiscovery() {
             /* @__PURE__ */ jsxDEV("div", { className: "ai-badge inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium text-white mb-4", children: [
               /* @__PURE__ */ jsxDEV("span", { children: "\u{1F916}" }, void 0, false, {
                 fileName: "<stdin>",
-                lineNumber: 295,
+                lineNumber: 303,
                 columnNumber: 37
               }, this),
               "AI Score: ",
               gem.analysis?.score || "N/A"
             ] }, void 0, true, {
               fileName: "<stdin>",
-              lineNumber: 294,
+              lineNumber: 302,
               columnNumber: 33
             }, this),
             /* @__PURE__ */ jsxDEV("div", { className: "h-48 bg-gradient-to-br from-slate-800 to-slate-700 rounded-xl mb-4 flex items-center justify-center overflow-hidden", children: [
@@ -393,29 +399,29 @@ function HiddenGemsDiscovery() {
                 false,
                 {
                   fileName: "<stdin>",
-                  lineNumber: 301,
+                  lineNumber: 309,
                   columnNumber: 37
                 },
                 this
               ),
               /* @__PURE__ */ jsxDEV("div", { className: "w-full h-full items-center justify-center text-6xl hidden", children: "\u{1F48E}" }, void 0, false, {
                 fileName: "<stdin>",
-                lineNumber: 310,
+                lineNumber: 318,
                 columnNumber: 37
               }, this)
             ] }, void 0, true, {
               fileName: "<stdin>",
-              lineNumber: 300,
+              lineNumber: 308,
               columnNumber: 33
             }, this),
             /* @__PURE__ */ jsxDEV("h3", { className: "text-xl font-bold mb-2 text-white group-hover:text-blue-400 transition-colors", children: gem.title }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 316,
+              lineNumber: 324,
               columnNumber: 33
             }, this),
             gem.description && /* @__PURE__ */ jsxDEV("p", { className: "text-gray-300 text-sm mb-4 line-clamp-2", children: gem.description }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 321,
+              lineNumber: 329,
               columnNumber: 37
             }, this),
             /* @__PURE__ */ jsxDEV("div", { className: "flex items-center gap-3 mb-4", children: [
@@ -430,7 +436,7 @@ function HiddenGemsDiscovery() {
                 false,
                 {
                   fileName: "<stdin>",
-                  lineNumber: 328,
+                  lineNumber: 336,
                   columnNumber: 37
                 },
                 this
@@ -440,12 +446,12 @@ function HiddenGemsDiscovery() {
                 gem.creator_username
               ] }, void 0, true, {
                 fileName: "<stdin>",
-                lineNumber: 333,
+                lineNumber: 341,
                 columnNumber: 37
               }, this)
             ] }, void 0, true, {
               fileName: "<stdin>",
-              lineNumber: 327,
+              lineNumber: 335,
               columnNumber: 33
             }, this),
             /* @__PURE__ */ jsxDEV("div", { className: "flex items-center justify-between text-sm text-gray-400", children: [
@@ -454,7 +460,7 @@ function HiddenGemsDiscovery() {
                 gem.stats?.views || 0
               ] }, void 0, true, {
                 fileName: "<stdin>",
-                lineNumber: 338,
+                lineNumber: 346,
                 columnNumber: 37
               }, this),
               /* @__PURE__ */ jsxDEV("span", { children: [
@@ -462,7 +468,7 @@ function HiddenGemsDiscovery() {
                 gem.stats?.likes || 0
               ] }, void 0, true, {
                 fileName: "<stdin>",
-                lineNumber: 339,
+                lineNumber: 347,
                 columnNumber: 37
               }, this),
               /* @__PURE__ */ jsxDEV("span", { children: [
@@ -470,28 +476,28 @@ function HiddenGemsDiscovery() {
                 gem.stats?.comments || 0
               ] }, void 0, true, {
                 fileName: "<stdin>",
-                lineNumber: 340,
+                lineNumber: 348,
                 columnNumber: 37
               }, this)
             ] }, void 0, true, {
               fileName: "<stdin>",
-              lineNumber: 337,
+              lineNumber: 345,
               columnNumber: 33
             }, this),
             gem.analysis?.reasons && /* @__PURE__ */ jsxDEV("div", { className: "mt-4 text-xs text-gray-400", children: [
               /* @__PURE__ */ jsxDEV("div", { className: "font-medium text-blue-400 mb-1", children: "Why it's special:" }, void 0, false, {
                 fileName: "<stdin>",
-                lineNumber: 346,
+                lineNumber: 354,
                 columnNumber: 41
               }, this),
               /* @__PURE__ */ jsxDEV("div", { children: gem.analysis.reasons[0] }, void 0, false, {
                 fileName: "<stdin>",
-                lineNumber: 347,
+                lineNumber: 355,
                 columnNumber: 41
               }, this)
             ] }, void 0, true, {
               fileName: "<stdin>",
-              lineNumber: 345,
+              lineNumber: 353,
               columnNumber: 37
             }, this)
           ]
@@ -500,50 +506,50 @@ function HiddenGemsDiscovery() {
         true,
         {
           fileName: "<stdin>",
-          lineNumber: 288,
+          lineNumber: 296,
           columnNumber: 29
         },
         this
       )) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 286,
+        lineNumber: 294,
         columnNumber: 21
       }, this) : /* @__PURE__ */ jsxDEV("div", { className: "text-center py-16", children: [
         /* @__PURE__ */ jsxDEV("div", { className: "text-6xl mb-4", children: "\u{1F50D}" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 355,
+          lineNumber: 363,
           columnNumber: 25
         }, this),
         /* @__PURE__ */ jsxDEV("h3", { className: "text-2xl font-bold mb-2", children: "No gems found yet" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 356,
+          lineNumber: 364,
           columnNumber: 25
         }, this),
         /* @__PURE__ */ jsxDEV("p", { className: "text-gray-400", children: 'Click "Start Discovering Gems" to begin the AI search!' }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 357,
+          lineNumber: 365,
           columnNumber: 25
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 354,
+        lineNumber: 362,
         columnNumber: 21
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 272,
+      lineNumber: 280,
       columnNumber: 13
     }, this),
     modalProject && /* @__PURE__ */ jsxDEV("div", { className: "fixed inset-0 modal-backdrop z-50 flex items-center justify-center p-4", children: /* @__PURE__ */ jsxDEV("div", { className: "relative w-full max-w-6xl h-full max-h-[90vh] glass-effect rounded-2xl overflow-hidden flex flex-col", children: [
       /* @__PURE__ */ jsxDEV("div", { className: "tip-overlay relative z-20 p-4 text-center", children: /* @__PURE__ */ jsxDEV("div", { className: "inline-flex items-center gap-3 text-white font-medium", children: [
         /* @__PURE__ */ jsxDEV("span", { className: "text-2xl", children: "\u{1F4B0}" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 369,
+          lineNumber: 377,
           columnNumber: 33
         }, this),
         /* @__PURE__ */ jsxDEV("span", { children: "Tip in comments section to help support this project" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 370,
+          lineNumber: 378,
           columnNumber: 33
         }, this),
         /* @__PURE__ */ jsxDEV("span", { className: "text-sm bg-yellow-500 px-2 py-1 rounded font-bold text-black", children: [
@@ -551,16 +557,16 @@ function HiddenGemsDiscovery() {
           modalProject.creator_username
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 371,
+          lineNumber: 379,
           columnNumber: 33
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 368,
+        lineNumber: 376,
         columnNumber: 29
       }, this) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 367,
+        lineNumber: 375,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -574,7 +580,7 @@ function HiddenGemsDiscovery() {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 378,
+          lineNumber: 386,
           columnNumber: 25
         },
         this
@@ -590,33 +596,33 @@ function HiddenGemsDiscovery() {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 387,
+          lineNumber: 395,
           columnNumber: 29
         },
         this
       ) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 386,
+        lineNumber: 394,
         columnNumber: 25
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 365,
+      lineNumber: 373,
       columnNumber: 21
     }, this) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 364,
+      lineNumber: 372,
       columnNumber: 17
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 204,
+    lineNumber: 212,
     columnNumber: 9
   }, this);
 }
 const root = createRoot(document.getElementById("root"));
 root.render(/* @__PURE__ */ jsxDEV(HiddenGemsDiscovery, {}, void 0, false, {
   fileName: "<stdin>",
-  lineNumber: 401,
+  lineNumber: 409,
   columnNumber: 13
 }));
