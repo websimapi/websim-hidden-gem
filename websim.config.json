@@ -42,9 +42,31 @@
           "type": "integer",
           "description": "Project version when discovered"
         }
+      },
+      "gem_views": {
+        "id": {
+          "type": "uuid",
+          "description": "Unique identifier for the view event"
+        },
+        "gem_id": {
+          "type": "uuid",
+          "description": "Foreign key to the hidden_gems table"
+        },
+        "user_id": {
+          "type": "text",
+          "description": "ID of the user who viewed the gem"
+        },
+        "username": {
+          "type": "text",
+          "description": "Username of the user who viewed the gem"
+        },
+        "viewed_at": {
+          "type": "timestamptz",
+          "description": "Timestamp of when the gem was viewed"
+        }
       }
     },
-    "instructions": "This database stores AI-discovered 'hidden gem' projects that deserve funding support. The AI analyzes projects based on innovation, technical complexity, user value potential, development effort, and uniqueness. Projects with scores >= 70 are considered worthy of support and added to the database."
+    "instructions": "This database stores AI-discovered 'hidden gem' projects that deserve funding support. The AI analyzes projects based on innovation, technical complexity, user value potential, development effort, and uniqueness. Projects with scores >= 70 are considered worthy of support and added to the database. The `gem_views` table tracks which users have clicked to view a gem."
   }
 }
 
