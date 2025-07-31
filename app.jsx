@@ -486,32 +486,16 @@ function HiddenGemsDiscovery() {
       lineNumber: 213,
       columnNumber: 13
     }, this),
-    modalProject && /* @__PURE__ */ jsxDEV("div", { className: "fixed inset-0 modal-backdrop z-50 flex items-center justify-center p-4", children: /* @__PURE__ */ jsxDEV("div", { className: "relative w-full max-w-6xl h-full max-h-[90vh] glass-effect rounded-2xl overflow-hidden", children: [
-      /* @__PURE__ */ jsxDEV(
-        "button",
-        {
-          onClick: closeModal,
-          className: "absolute top-4 right-4 z-20 w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white hover:bg-red-600 transition-colors",
-          children: "\u2715"
-        },
-        void 0,
-        false,
-        {
-          fileName: "<stdin>",
-          lineNumber: 308,
-          columnNumber: 25
-        },
-        this
-      ),
-      /* @__PURE__ */ jsxDEV("div", { className: "tip-overlay absolute top-0 left-0 right-0 z-10 p-4 text-center", children: /* @__PURE__ */ jsxDEV("div", { className: "inline-flex items-center gap-3 text-white font-medium", children: [
+    modalProject && /* @__PURE__ */ jsxDEV("div", { className: "fixed inset-0 modal-backdrop z-50 flex items-center justify-center p-4", children: /* @__PURE__ */ jsxDEV("div", { className: "relative w-full max-w-6xl h-full max-h-[90vh] glass-effect rounded-2xl overflow-hidden flex flex-col", children: [
+      /* @__PURE__ */ jsxDEV("div", { className: "tip-overlay relative z-20 p-4 text-center", children: /* @__PURE__ */ jsxDEV("div", { className: "inline-flex items-center gap-3 text-white font-medium", children: [
         /* @__PURE__ */ jsxDEV("span", { className: "text-2xl", children: "\u{1F4B0}" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 318,
+          lineNumber: 310,
           columnNumber: 33
         }, this),
         /* @__PURE__ */ jsxDEV("span", { children: "Tip in comments section to help support this project" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 319,
+          lineNumber: 311,
           columnNumber: 33
         }, this),
         /* @__PURE__ */ jsxDEV("span", { className: "text-sm bg-yellow-500 px-2 py-1 rounded font-bold text-black", children: [
@@ -519,34 +503,54 @@ function HiddenGemsDiscovery() {
           modalProject.creator_username
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 320,
+          lineNumber: 312,
           columnNumber: 33
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 317,
+        lineNumber: 309,
         columnNumber: 29
       }, this) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 316,
+        lineNumber: 308,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV(
+        "button",
+        {
+          onClick: closeModal,
+          className: "absolute top-4 right-4 z-30 w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white hover:bg-red-600 transition-colors",
+          children: "\u2715"
+        },
+        void 0,
+        false,
+        {
+          fileName: "<stdin>",
+          lineNumber: 319,
+          columnNumber: 25
+        },
+        this
+      ),
+      /* @__PURE__ */ jsxDEV("div", { className: "relative flex-grow z-10", children: /* @__PURE__ */ jsxDEV(
         "iframe",
         {
           src: `https://websim.com/p/${modalProject.project_id}`,
-          className: "w-full h-full",
+          className: "w-full h-full absolute inset-0",
           title: modalProject.title
         },
         void 0,
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 327,
-          columnNumber: 25
+          lineNumber: 328,
+          columnNumber: 29
         },
         this
-      )
+      ) }, void 0, false, {
+        fileName: "<stdin>",
+        lineNumber: 327,
+        columnNumber: 25
+      }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
       lineNumber: 306,
@@ -565,6 +569,6 @@ function HiddenGemsDiscovery() {
 const root = createRoot(document.getElementById("root"));
 root.render(/* @__PURE__ */ jsxDEV(HiddenGemsDiscovery, {}, void 0, false, {
   fileName: "<stdin>",
-  lineNumber: 340,
+  lineNumber: 342,
   columnNumber: 13
 }));
