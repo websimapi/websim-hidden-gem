@@ -14,8 +14,8 @@ function HiddenGemsDiscovery() {
   useEffect(() => {
     isDiscoveringRef.current = isDiscovering;
   }, [isDiscovering]);
-  const { data: hiddenGems, loading } = useQuery(room.collection("hidden_gems").query("SELECT id, project_id FROM public.hidden_gems"));
-  const { data: fullHiddenGems, loading: fullGemsLoading } = useQuery(room.collection("hidden_gems").query("SELECT * FROM public.hidden_gems ORDER BY discovered_at DESC"));
+  const { data: hiddenGems, loading } = useQuery(room.query("SELECT id, project_id FROM public.hidden_gems"));
+  const { data: fullHiddenGems, loading: fullGemsLoading } = useQuery(room.query("SELECT * FROM public.hidden_gems ORDER BY discovered_at DESC"));
   const analyzeProject = async (project, revision) => {
     try {
       const completion = await websim.chat.completions.create({
@@ -124,7 +124,7 @@ function HiddenGemsDiscovery() {
     return () => {
       isCancelled = true;
     };
-  }, [isDiscovering, hiddenGems]);
+  }, [isDiscovering]);
   useEffect(() => {
     if (!loading && !isDiscovering && (!hiddenGems || hiddenGems.length === 0)) {
       setTimeout(() => {
